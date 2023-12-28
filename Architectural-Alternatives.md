@@ -41,8 +41,8 @@ These are built by scanning the historical record from (say) 90 days ago and cre
 /districts/nyed/index.html
 /dockets/
 /dockets/index.html -> index_1.html
-/doctets/15-cv-00791/
-/doctets/15-cv-00791/index.html -> index_1.html
+/dockets/15-cv-00791/
+/dockets/15-cv-00791/index.html -> index_1.html
 /dates/
 /dates/index.html -> index_1.html
 /dates/yyyy/
