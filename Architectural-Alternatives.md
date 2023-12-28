@@ -1,18 +1,52 @@
 The data is available for 24 hours.
 
-This means daily polling. For reliability, polling two or three times each day is better.
+This means daily polling. For reliability, polling two times each day is better.
 
-The data is then cached locally to create an incremental feed.
+The data is then cached to accumulate a longer, more complete historical feed.
 
-Dimensions include 
+The accumulated data's dimensions include 
 
-- District
-- Feed (outside vs. readyDockets)
+- District and Feed (rss_outside vs. readyDockets)
 - date-time
 - docket
 - parties title
 
-Right now, the description and links don't seem to be filter criteria, they seem to be attributes.
+Right now, the descriptions and links don't seem to be filter criteria, they seem to be attributes.
 
-We can imagine a "blog-like" page with a number of indexes to pick from.
-Each index will have the top-level values - All the Districts, The two feeds (FWIW), All the Dockets, All the Dates, All the Parties.
+# General Flow
+
+The raw RSS data is examined to extract `Item` records.
+
+- rss/YYYYMMDD/HH/court_feed.nlj file has items. There will be about 1000 items in each file.
+
+- rss/YYYYMMDD/HH/court_feed_channel.json has attributes from the <channel> tag, including the publication date.
+
+- rss/YYYYMMDD/HH/court_feed_header.json file has the headers from the response. This might include an etag making subsequent queries much easier to manage. We don't want to read (and persist) RSS feeds that have not changed.
+
+# Rendering
+
+The top-level index.html page lists the available index pages and status.
+
+Each index page will have a /dimension/index.html page listing the top-level values. All the Districts, All the Dockets, All the Dates, All the Parties.
+
+These are built by scanning the historical record from (say) 90 days ago and creating the index pages.
+
+```bash
+/index.html
+/districts/
+/districts/index.html -> index_1.html
+/districts/cdc/
+/districts/cdc/index.html  # sequential by date.
+/districts/nyed/
+/districts/nyed/index.html
+/dockets/
+/dockets/index.html -> index_1.html
+/doctets/15-cv-00791/
+/doctets/15-cv-00791/index.html -> index_1.html
+/dates/
+/dates/index.html -> index_1.html
+/dates/yyyy/
+/dates/yyyy/index.html -> index_1.html
+/dates/yyyy/mm/
+/dates/yyyy/mm/index.html -> index_1.html
+```
