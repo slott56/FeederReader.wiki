@@ -25,7 +25,26 @@ Here's a list of RSS feeds.
 
 # Feed Parsing
 
-Each feed is a fairly complex XML document with entries with RSS properties:
+```xml
+<rss xmlns:blogChannel="http://backend.userland.com/blogChannelModule" version="2.0">
+<channel>
+<title>District of Columbia - Recent Entries</title>
+<link>https://ecf.dcd.uscourts.gov</link>
+<description>Docket entries of type: all</description>
+<lastBuildDate>Thu, 28 Dec 2023 20:19:15 GMT</lastBuildDate>
+<item>
+<title>1:23-cv-02700 TORRES v. AGENCY FOR INTERNATIONAL DEVELOPMENT et al</title>
+<link>https://ecf.dcd.uscourts.gov/cgi-bin/DktRpt.pl?259880</link>
+<description>[~Util - Set/Reset Deadlines] </description>
+<guid isPermaLink="true">https://ecf.dcd.uscourts.gov/cgi-bin/DktRpt.pl?259880&38</guid>
+<pubDate>Thu, 28 Dec 2023 20:19:07 GMT</pubDate>
+</item>
+```
+
+Content is the last 24 hours of activity.
+
+Each feed is a fairly complex XML document.
+The entries have the following attributes:
 
 ```
     title: str
