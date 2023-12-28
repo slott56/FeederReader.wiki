@@ -15,7 +15,7 @@ This suggests some additional details:
 
 1. There's a master list of RSS feeds to consume.
 
-2. RSS feeds can include history, it's not clear how much history this app needs to retain.
+2. Because an RSS feed can include history, it's not clear how much history this app needs to retain above and beyond the RSS feed.
 
 3. Filtering by docket number is an interesting feature because it looks at the RSS content in some depth.
 
