@@ -15,7 +15,7 @@ This suggests some additional details:
 
 1. There's a master list of RSS feeds to consume.
 
-2. The Admin of the US Courts provides 24 hours of data in each RSS feed. This requires polling daily to gather information.
+2. The Admin Office of the US Courts (AOUSC) provides 24 hours of data in each RSS feed. This requires polling daily to gather information.
 
 3. Filtering by docket number is an interesting feature because it looks at the RSS content in some depth.
 
