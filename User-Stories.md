@@ -15,10 +15,9 @@ This suggests some additional details:
 
 1. There's a master list of RSS feeds to consume.
 
-2. Because an RSS feed can include history, it's not clear how much history this app needs to retain above and beyond the RSS feed.
+2. The Admin of the US Courts provides 24 hours of data in each RSS feed. This requires polling daily to gather information.
 
 3. Filtering by docket number is an interesting feature because it looks at the RSS content in some depth.
 
 
-We'll set the email aside for a moment. Even for breaking news, we have a problem of polling the RSS source and the associated latency issue. If we poll every 12 hours, then we have a built-in 12-hour latency in notification.
-If, on the other hand, the user runs an app twice a day, they'll get notifications when they're running the app and ready to take action.
+We'll set the email aside for a moment. There are a number of ways of checking status. For example, static web content can be built on an S3 to present status and history.
