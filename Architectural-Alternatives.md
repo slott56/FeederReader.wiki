@@ -15,13 +15,17 @@ Right now, the descriptions and links don't seem to be filter criteria, they see
 
 # General Flow
 
-The raw RSS data is examined to extract `Item` records.
+The raw RSS data is examined to extract `Item` records. The Feed, Channel and Item data are used
+to create persistent storage with the following directory for a feed.
+This is `{url.hostname}/{url.path.stem}/{channel.date}/{channel.time.hour}`.
 
-- rss/YYYYMMDD/HH/court_feed.nlj file has items. There will be about 1000 items in each file.
+- `ecf.dcd.uscourts.gov/rss_outside/YYYYMMDD/HH/`
 
-- rss/YYYYMMDD/HH/court_feed_channel.json has attributes from the <channel> tag, including the publication date.
+  - `host/stem/YYYYMMDD/HH/items.nlj` file has the `Item` records. There will be about 1000 items in each file.
 
-- rss/YYYYMMDD/HH/court_feed_header.json file has the headers from the response. This might include an etag making subsequent queries much easier to manage. We don't want to read (and persist) RSS feeds that have not changed.
+  - `host/stem/YYYYMMDD/HH/channel.json` has the `Channel` record. This has the publication date and title.
+
+  - `host/stem/YYYYMMDD/HH/headers.json` file has the headers from the response.
 
 # Rendering
 
