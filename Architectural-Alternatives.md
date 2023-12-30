@@ -15,19 +15,31 @@ Right now, the descriptions and links don't seem to be filter criteria, they see
 
 # General Flow
 
-The raw RSS data is examined to extract `Item` records. The Feed, Channel and Item data are used
-to create persistent storage with the following directory for a feed.
-This is `{url.hostname}/{url.path.stem}/{channel.date}/{channel.time.hour}`.
+There are three operations
 
-- `ecf.dcd.uscourts.gov/rss_outside/YYYYMMDD/HH/`
+-  Reader
+-  Cleaner
+-  Writer
 
-  - `host/stem/YYYYMMDD/HH/items.nlj` file has the `Item` records. There will be about 1000 items in each file.
+## Reader
 
-  - `host/stem/YYYYMMDD/HH/channel.json` has the `Channel` record. This has the publication date and title.
+The raw RSS data is examined to extract `Item` records. The interesting `USCourtItem` has the docket and parties parsed.
+This is joined with Channel title and link to create an (item, channel) pair.
 
-  - `host/stem/YYYYMMDD/HH/headers.json` file has the headers from the response.
+The directory tree has the following structure `{item.date}/{item.time.hour}/items.json`.
 
-# Rendering
+Each `items.json` file is a sequence of (item, channel) pairs that are unique.
+The process is to load the JSON docs, create a set.
+If the item is in the set, do nothing.
+
+If the item is not in the set, add it to the set.
+Convert the set back to a (sorted) list and persist the revised set.
+
+## Cleaner
+
+Using the top-level directory name (the date) delete old directories.
+
+## Writer
 
 The top-level index.html page lists the available index pages and status.
 
