@@ -47,7 +47,7 @@ Each index page will have a /dimension/index.html page listing the top-level val
 
 These are built by scanning the historical record from (say) 90 days ago and creating the index pages.
 
-```bash
+```
 /index.html
 /districts/
 /districts/index.html -> index_1.html
