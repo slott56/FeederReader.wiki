@@ -1,9 +1,17 @@
-This is a candidate for an AWS Lambda that caches data in an S3 and publishes static HTML to an S3.
+There are two choices that seem to be good.
 
-The "reader" gathers URLs and saves them to an S3 organized by date.
+- A complex lambda. It caches data in an S3 and publishes static HTML to an S3. It uses an SNS to email notifications.
 
-The "publisher" builds static HTML from the saved data when something changes.
+- An EC2 that's started (and cleaned up) by two simple lambdas. 
+
+Both rely on a common underlying lambda scheduler to start processing, and SNS-to-SMTP notification.
+
+The profound difference is the level of sophistication available in a lambda vs. an EC2. An EC2 has a filesystem available. A lambda does not. Since the volume of data is small and filesystem caching isn't **required**, this appears to be a proper lambda implementation.
 
 # Lambda Scheduler
 
 See https://docs.aws.amazon.com/lambda/latest/dg/services-cloudwatchevents-expressions.html
+
+# SNS to SMTP
+
+See https://docs.aws.amazon.com/sns/latest/dg/sns-email-notifications.html
