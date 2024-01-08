@@ -8,6 +8,10 @@ Both rely on a common underlying lambda scheduler to start processing, and SNS-t
 
 The profound difference is the level of sophistication available in a lambda vs. an EC2. An EC2 has a filesystem available. A lambda does not. Since the volume of data is small and filesystem caching isn't **required**, this appears to be a proper lambda implementation.
 
+# Lambda Implementation
+
+See https://docs.aws.amazon.com/lambda/latest/dg/lambda-python.html
+
 # Lambda Scheduler
 
 See https://docs.aws.amazon.com/lambda/latest/dg/services-cloudwatchevents-expressions.html
