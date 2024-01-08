@@ -15,11 +15,16 @@ Right now, the descriptions and links don't seem to be filter criteria, they see
 
 # General Flow
 
-There are three operations
+There are four operations
 
--  Reader
 -  Cleaner
+-  Reader
+-  Filter
 -  Writer
+
+## Cleaner
+
+Using the top-level directory name (which is based on the date created) delete old directories.
 
 ## Reader
 
@@ -35,9 +40,12 @@ If the item is in the set, do nothing.
 If the item is not in the set, add it to the set.
 Convert the set back to a (sorted) list and persist the revised set.
 
-## Cleaner
+## Filter
 
-Using the top-level directory name (the date) delete old directories.
+The cache is examined for new items that match docket strings provided in the configuration.
+These are used to build a notification log or a notification email.
+An SMTP handler is available when running outside AWS.
+An SNS handler is available for running inside AWS.
 
 ## Writer
 
