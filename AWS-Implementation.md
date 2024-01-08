@@ -12,6 +12,8 @@ The profound difference is the level of sophistication available in a lambda vs.
 
 See https://docs.aws.amazon.com/lambda/latest/dg/lambda-python.html
 
+Template app: https://github.com/awsdocs/aws-lambda-developer-guide/blob/main/sample-apps/blank-python/README.md
+
 # Lambda Scheduler
 
 See https://docs.aws.amazon.com/lambda/latest/dg/services-cloudwatchevents-expressions.html
