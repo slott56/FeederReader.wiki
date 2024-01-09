@@ -18,6 +18,10 @@ Template app: https://github.com/awsdocs/aws-lambda-developer-guide/blob/main/sa
 
 See https://docs.aws.amazon.com/lambda/latest/dg/services-cloudwatchevents-expressions.html
 
-# SNS to SMTP
+# SNS to SMTP -- Primitive
 
 See https://docs.aws.amazon.com/sns/latest/dg/sns-email-notifications.html
+
+# SES to SMTP -- Much nicer
+
+See https://docs.aws.amazon.com/ses/latest/dg/send-email-smtp.html
