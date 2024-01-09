@@ -17,6 +17,13 @@ See https://docs.aws.amazon.com/lambda/latest/dg/lambda-python.html
 
 Template app: https://github.com/awsdocs/aws-lambda-developer-guide/blob/main/sample-apps/blank-python/README.md
 
+Note that the configuration TOML file is a bit of a sticking point for a lambda.  There are two choices for configuration.
+
+-  The config is part of the app installation -- it's a Python "resource" -- and is part of the installed "fdrdr" app.
+
+-  The config is in an S3 bucket and can be edited through the console.
+
+
 # EC2 
 
 TBD.
