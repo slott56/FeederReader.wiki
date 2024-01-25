@@ -45,8 +45,12 @@ Convert the set back to a (sorted) list and persist the revised set.
 
 ## Filter
 
-The cache is examined for new items that match docket strings provided in the configuration.
-These are used to build a notification log or a notification email.
+The cache is examined for new items that match docket strings provided in the configuration file used by all of these applications.
+This file identifies specific dockets for which each filing is interesting.
+
+A "history" of filter notifications is kept. New filings -- not in the history -- are sent as notifications and added to the history.
+
+The notifications can be a simple notification log or individual notification emails for each change that will create new history.
 An SMTP handler is available when running outside AWS.
 An SNS handler is available for running inside AWS.
 
