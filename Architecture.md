@@ -31,6 +31,9 @@ Using the top-level directory name (which is based on the date created) delete o
 The raw RSS data is examined to extract `Item` records. The interesting `USCourtItem` has the docket and parties parsed.
 This is joined with Channel title and link to create an (item, channel) pair.
 
+Note that each "filing" is a separate docket item. Multiple times each day, docket items ("filings") are added. The writer
+will accumulate all of the individual items.
+
 The directory tree has the following structure `{item.date}/{item.time.hour}/items.json`.
 
 Each `items.json` file is a sequence of (item, channel) pairs that are unique.
